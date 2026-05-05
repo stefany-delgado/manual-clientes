@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Clientes · Atómica</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #06081A;
+  --bg2:      #080C22;
+  --surface:  rgba(255,255,255,0.04);
+  --surface2: rgba(255,255,255,0.07);
+  --border:   rgba(255,255,255,0.08);
+  --border2:  rgba(255,255,255,0.14);
+  --text:     #FFFFFF;
+  --muted:    rgba(255,255,255,0.45);
+  --muted2:   rgba(255,255,255,0.25);
+  --pink:     #FF2D78;
+  --pink2:    #FF5C98;
+
+  --ucm:   #FF2D78;
+  --gram:  #2AD4A0;
+  --pal:   #A78BFA;
+  --wer:   #38BDF8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* Deep blue radial glow like the site */
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(30,50,180,0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 30%, rgba(20,30,120,0.3) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 99;
+  background: rgba(6,8,26,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 56px; height: 60px; gap: 0;
+}
+
+.nav-brand {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  margin-right: 40px;
+  white-space: nowrap;
+}
+
+.nav-brand span { color: var(--pink); }
+
+.nav-links { display: flex; gap: 2px; }
+
+.nav-a {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--muted);
+  padding: 7px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer; border: none; background: none;
+  letter-spacing: 0.01em;
+}
+.nav-a:hover { color: var(--text); background: var(--surface2); }
+.nav-a.on    { color: var(--text); background: var(--surface2); }
+
+.nav-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── PAGE ── */
+.page { max-width: 880px; margin: 0 auto; padding: 0 40px 120px; }
+
+/* ── HERO ── */
+.hero {
+  padding: 96px 0 72px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 72px;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  padding: 6px 16px 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 36px;
+}
+
+.hero-tag-dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--pink);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+}
+
+.hero h1 {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+
+.hero h1 span { color: var(--pink); }
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 480px;
+  line-height: 1.65;
+  font-weight: 300;
+  margin-bottom: 44px;
+}
+
+.hero-clients {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+
+.hero-chip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 18px 8px 12px;
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  font-size: 13px; font-weight: 500;
+  background: var(--surface);
+}
+
+.hero-pip { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ── CLIENT ── */
+.client { margin-bottom: 88px; scroll-margin-top: 76px; }
+
+.client-head {
+  display: flex; align-items: center; gap: 18px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 36px;
+}
+
+.client-letter {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff; flex-shrink: 0;
+}
+
+.client-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.client-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 5px;
+  font-weight: 400;
+}
+
+/* ── SECTION LABEL ── */
+.sec-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.sec-label::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: var(--border);
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 12px;
+  backdrop-filter: blur(4px);
+}
+
+/* ── STEPS ── */
+.steps { display: flex; flex-direction: column; }
+
+.step {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+.step:first-child { padding-top: 0; }
+.step:last-child  { border-bottom: none; padding-bottom: 0; }
+
+.step-n {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+  color: #fff;
+}
+
+.step-body { font-size: 14px; line-height: 1.65; color: rgba(255,255,255,0.85); }
+.step-body strong { font-weight: 600; color: #fff; }
+
+.step-ctx {
+  display: block;
+  margin-top: 7px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ── METRICS ── */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.metric {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 18px;
+}
+
+.metric-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 10px;
+}
+
+.metric-val {
+  font-size: 28px; font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.metric-sub { font-size: 12px; color: var(--muted); }
+
+/* ── RECOS ── */
+.recos { display: flex; flex-direction: column; gap: 10px; }
+
+.reco {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  transition: border-color 0.15s;
+}
+.reco:hover { border-color: var(--border2); }
+
+.reco-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.reco-text { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.8); }
+.reco-text strong { font-weight: 600; color: #fff; }
+
+/* ── ALERT ── */
+.alert {
+  display: flex; gap: 12px;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin-top: 16px;
+}
+.alert.warn {
+  background: rgba(255,45,120,0.08);
+  border: 1px solid rgba(255,45,120,0.2);
+  color: var(--pink2);
+}
+.alert.info {
+  background: rgba(56,189,248,0.07);
+  border: 1px solid rgba(56,189,248,0.2);
+  color: #7DD3F8;
+}
+.alert.note {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  color: var(--muted);
+}
+
+/* ── CHANNELS ── */
+.channels { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.ch {
+  font-size: 12px; font-weight: 500;
+  padding: 5px 13px;
+  border-radius: 100px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+}
+
+/* ── TABLE ── */
+.t-wrap { overflow-x: auto; margin-bottom: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted2);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.8);
+}
+td strong { color: #fff; font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+
+/* ── TWO COL ── */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+
+/* ── COL HEADING ── */
+.col-h {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--muted2); margin-bottom: 16px;
+}
+
+/* ── HR ── */
+hr { border: none; border-top: 1px solid var(--border); margin: 72px 0; }
+
+/* ── MOBILE ── */
+@media (max-width: 640px) {
+  nav { padding: 0 20px; }
+  .nav-brand { font-size: 16px; margin-right: 16px; }
+  .page { padding: 0 20px 80px; }
+  .hero h1 { font-size: 44px; }
+  .two { grid-template-columns: 1fr; }
+  .hero { padding: 60px 0 52px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">at<span>ó</span>mica</span>
+  <div class="nav-links">
+    <a class="nav-a" href="#ucm">   <span class="nav-dot" style="background:var(--ucm)"></span>UCM</a>
+    <a class="nav-a" href="#gramon"><span class="nav-dot" style="background:var(--gram)"></span>Gramon</a>
+    <a class="nav-a" href="#paloma"><span class="nav-dot" style="background:var(--pal)"></span>Paloma</a>
+    <a class="nav-a" href="#werba"> <span class="nav-dot" style="background:var(--wer)"></span>Werba</a>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">
+    <span class="hero-tag-dot">📋</span>
+    Manual interno · 2025
+  </div>
+  <h1>Manual de<br>clientes<span>.</span></h1>
+  <p class="hero-sub">Reportes mensuales y recomendaciones de plan de medios para cada cuenta. Para que cualquier integrante del equipo pueda operar con claridad.</p>
+  <div class="hero-clients">
+    <div class="hero-chip"><span class="hero-pip" style="background:var(--ucm)"></span>UCM</div>
+    <div class="hero-chip"><span class="hero-pip" style="background:var(--gram)"></span>Gramon</div>
+    <div class="hero-chip"><span class="hero-pip" style="background:var(--pal)"></span>Paloma</div>
+    <div class="hero-chip"><span class="hero-pip" style="background:var(--wer)"></span>Werba</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════
+     UCM
+════════════════════════════ -->
+<div class="client" id="ucm">
+  <div class="client-head">
+    <div class="client-letter" style="background:rgba(255,45,120,0.15); border:1px solid rgba(255,45,120,0.3); color:var(--ucm)">U</div>
+    <div>
+      <div class="client-title">UCM</div>
+      <div class="client-sub">Salud · Afiliaciones · Meta Ads · Google Ads</div>
+    </div>
+  </div>
+
+  <div class="sec-label">Reporte mensual</div>
+  <div class="card">
+    <div class="steps">
+      <div class="step">
+        <div class="step-n" style="background:var(--ucm)">1</div>
+        <div class="step-body">
+          <strong>Completar la pestaña Social Media</strong> de la planilla UCM con los datos del administrador de anuncios.
+          <span class="step-ctx">Entrar al admin de Meta → filtrar por "este mes" → volcar las métricas en la pestaña Social Media. Es la única pestaña que se completa en la planilla UCM.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--ucm)">2</div>
+        <div class="step-body">
+          <strong>Dejar captura de los mejores contenidos</strong> del mes en Drive.
+          <span class="step-ctx">Elegir los 2–3 contenidos con mayor alcance o engagement y guardarlos en la carpeta Drive de UCM. Esto alimenta el resumen visual del reporte.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--ucm)">3</div>
+        <div class="step-body">
+          <strong>Revisar el Looker y armar el resumen</strong> para mandar al cliente.
+          <span class="step-ctx">Verificar en la planilla general de reportes que el Looker esté listo. El resumen con los puntos más importantes va en el cuerpo del mail. Lo elabora quien pauta + Flor Rey (por datos de consultas).</span>
+        </div>
+      </div>
+    </div>
+    <div class="alert warn">
+      <span>⚠️</span>
+      <span>La subtarea del plan de medios en Gestión de Campañas para Giuli debe crearse en el mismo momento que se envía el pedido de Helena. No dejarlo pendiente.</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Tarea diaria</div>
+  <div class="card">
+    <p style="font-size:13px; color:var(--muted); margin-bottom:18px">Todos los días se manda un mail al cliente con el resumen de conversaciones del día anterior. Se obtiene filtrando las campañas en el admin de anuncios por <strong style="color:var(--text)">"este mes"</strong>.</p>
+    <div style="background:var(--surface2); border:1px solid var(--border2); border-radius:10px; padding:20px 24px; font-size:13.5px; line-height:1.9; color:rgba(255,255,255,0.75); font-family:monospace">
+      Durante el día de ayer se generaron <strong style="color:#fff">48 conversaciones de WhatsApp.</strong><br>
+      &nbsp;· Afiliación Lookalike BBDD: 21<br>
+      &nbsp;· Afiliación Amplios 20–50: 14<br>
+      &nbsp;· Afiliación Amplios 50–65+: 6<br>
+      &nbsp;· RMK: 7<br><br>
+      El CPL promedio es de <strong style="color:#fff">4,96 USD.</strong>
+    </div>
+    <div class="alert note" style="margin-top:14px">
+      <span>📌</span>
+      <span>El CPL se saca filtrando las campañas en el admin de anuncios por "este mes". El mail lo manda quien pauta, todos los días hábiles.</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Reporte semanal — Colombia</div>
+  <div class="card">
+    <p style="font-size:14px; color:rgba(255,255,255,0.8); margin-bottom:18px">La planilla Colombia se completa de forma independiente al reporte mensual general. Su ciclo es <strong>semanal, de lunes a lunes</strong>.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n" style="background:var(--ucm)">1</div>
+        <div class="step-body">
+          <strong>Completar los datos de la semana</strong> en la planilla Colombia.
+          <span class="step-ctx">El período va de lunes a lunes. Incluir todas las métricas correspondientes a ese rango.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--ucm)">2</div>
+        <div class="step-body">
+          <strong>Registrar el CPL semanal</strong> en la misma planilla.
+          <span class="step-ctx">El CPL semanal se calcula igual que el diario: filtrar campañas en el admin de anuncios por el rango de fechas de esa semana.</span>
+        </div>
+      </div>
+    </div>
+    <div class="alert warn">
+      <span>⚠️</span>
+      <span>Para el plan de medios de Colombia, crear una subtarea en Gestión de Campañas para Giuli con el pedido de Helena en el mismo momento que se realiza el pedido.</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Procedimiento de sorteos</div>
+  <div class="card">
+    <div class="steps">
+      <div class="step">
+        <div class="step-n" style="background:var(--ucm)">1</div>
+        <div class="step-body">
+          <strong>Elegir al ganador</strong> a mano desde Instagram.
+          <span class="step-ctx">Verificar que la persona ganadora siga la cuenta de UCM en IG antes de confirmarla.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--ucm)">2</div>
+        <div class="step-body">
+          <strong>Completar la planilla</strong> con el nombre de usuario del ganador.
+          <span class="step-ctx">Pedir ayuda a Flori para completar la planilla. Avisar por mail cuando quede completa.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--ucm)">3</div>
+        <div class="step-body">
+          <strong>Publicar en historias</strong> y etiquetar al ganador.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--ucm)">4</div>
+        <div class="step-body">
+          <strong>Enviar mensaje privado al ganador</strong> solicitando los datos necesarios.
+          <span class="step-ctx">Pedir: nombre completo, documento, fecha de nacimiento, celular, mail, talle de remera, mutualista y recorrido (8K o 15K). Aclarar que tienen <strong>24 horas</strong> para responder o el lugar pasa a un suplente.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Plan de medios</div>
+  <div class="card">
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">KPI principal</div>
+        <div class="metric-val" style="color:var(--ucm)">CPL</div>
+        <div class="metric-sub">Costo por conversación WhatsApp</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Objetivo</div>
+        <div class="metric-val" style="color:var(--ucm)">Conv.</div>
+        <div class="metric-sub">Volumen diario de conversaciones</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Prioridad</div>
+        <div class="metric-val" style="color:var(--ucm)">Afil.</div>
+        <div class="metric-sub">Afiliaciones siempre primero</div>
+      </div>
+    </div>
+    <div class="recos">
+      <div class="reco">
+        <span class="reco-icon">🎯</span>
+        <div class="reco-text"><strong>Monitorear el CPL a diario.</strong> Si sube sobre el histórico, pausar los grupos con peor rendimiento y redistribuir el presupuesto hacia los que funcionan. Lookalike BBDD suele ser el más eficiente.</div>
+      </div>
+      <div class="reco">
+        <span class="reco-icon">📊</span>
+        <div class="reco-text"><strong>Mantener la segmentación por franjas etarias activa.</strong> Si una franja baja volumen sin mejorar CPL, no escalar presupuesto sin revisar creatividades primero.</div>
+      </div>
+      <div class="reco">
+        <span class="reco-icon">🔍</span>
+        <div class="reco-text"><strong>Google: atención especial a Search y Gen Dem.</strong> Son los canales de mayor intención. Si hay campaña de PRD activa, crear un grupo separado para no mezclar métricas con Afiliaciones.</div>
+      </div>
+      <div class="reco">
+        <span class="reco-icon">🔄</span>
+        <div class="reco-text"><strong>Renovar creatividades de ADS cada dos meses.</strong> Todos los anuncios apuntan a WhatsApp. Actualizar para evitar fatiga de audiencia.</div>
+      </div>
+    </div>
+    <div class="channels">
+      <span class="ch">Meta Ads</span>
+      <span class="ch">Google Search</span>
+      <span class="ch">Google Display</span>
+      <span class="ch">Gen Dem</span>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ════════════════════════════
+     GRAMON
+════════════════════════════ -->
+<div class="client" id="gramon">
+  <div class="client-head">
+    <div class="client-letter" style="background:rgba(42,212,160,0.12); border:1px solid rgba(42,212,160,0.25); color:var(--gram)">G</div>
+    <div>
+      <div class="client-title">Gramon</div>
+      <div class="client-sub">Farmacéutico · Bagovit · Simple · Cetaphil · Gramon Bagó</div>
+    </div>
+  </div>
+
+  <div class="sec-label">Reporte mensual</div>
+  <div class="card">
+    <div class="alert info" style="margin-top:0; margin-bottom:22px">
+      <span>ℹ️</span>
+      <span>Gramon agrupa cuatro marcas con planillas y lógicas distintas. Los contenidos para farmacias se entregan el <strong>1er viernes de cada mes</strong>.</span>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n" style="background:var(--gram)">1</div>
+        <div class="step-body">
+          <strong>Bagovit y Gramon Bagó:</strong> dejar captura de los mejores contenidos del mes en Drive.
+          <span class="step-ctx">No hay pestaña de métricas que completar en estas marcas. Solo la captura visual en la carpeta Drive correspondiente.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--gram)">2</div>
+        <div class="step-body">
+          <strong>Simple:</strong> completar la pestaña Resultados Generales con los datos del admin de anuncios, y la pestaña de consultas con los datos que dejó Flor Rey.
+          <span class="step-ctx">Simple pauta en IG todo menos conversación. El crono va a Gramon Bagó y ellos lo distribuyen internamente.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--gram)">3</div>
+        <div class="step-body">
+          <strong>Cetaphil:</strong> completar la pestaña Resultados de Campañas con los datos del admin de anuncios y la pestaña de resumen de inversión.
+          <span class="step-ctx">Cetaphil pauta todo. El crono llega con máx. 15 contenidos y solo se modifican los que correspondan. 3 piezas salen en formato Collab con GM.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--gram)">4</div>
+        <div class="step-body">
+          <strong>Dejar captura de los mejores contenidos</strong> en Drive para Simple, Cetaphil y Bagovit.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--gram)">5</div>
+        <div class="step-body">
+          <strong>Revisar el Looker y preparar el resumen</strong> para mandar al cliente.
+          <span class="step-ctx">Chequear que el Looker esté listo en la planilla general antes de enviar. El resumen lo redacta quien pauta.</span>
+        </div>
+      </div>
+    </div>
+    <div class="alert warn">
+      <span>⚠️</span>
+      <span>Antes de cada crono de Cetaphil: verificar que los productos se vendan en Uruguay y que el gramaje sea correcto. Validar con Alejandra antes de pasar a Nico.</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Plan de medios</div>
+  <div class="card">
+    <div class="t-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Marca</th>
+            <th>Qué se pauta</th>
+            <th>Nota clave</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Gramon Bagó</strong></td><td>Todo</td><td>—</td></tr>
+          <tr><td><strong>Bagovit</strong></td><td>Todo</td><td>—</td></tr>
+          <tr><td><strong>Simple</strong></td><td>IG, todo menos conversación</td><td>Historias como dark posts a inicio de mes. Se suben orgánicas en la fecha del crono. No se pauta en Facebook.</td></tr>
+          <tr><td><strong>Cetaphil</strong></td><td>Todo</td><td>3 piezas en Collab con GM. Coordinar cuentas conectadas antes de programar.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="recos">
+      <div class="reco">
+        <span class="reco-icon">📌</span>
+        <div class="reco-text"><strong>Regla fija para todas las marcas:</strong> siempre incluir botón de "más información" con link al perfil de IG, aunque el posteo sea publicado desde Facebook.</div>
+      </div>
+      <div class="reco">
+        <span class="reco-icon">✅</span>
+        <div class="reco-text"><strong>Validar productos antes de producir.</strong> Sin reunión de ideas formal, pero los productos a comunicar siempre se confirman. No arrancar producción sin validación.</div>
+      </div>
+    </div>
+    <div class="channels">
+      <span class="ch">Meta IG + FB</span>
+      <span class="ch">Dark posts</span>
+      <span class="ch">Collabs IG</span>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ════════════════════════════
+     PALOMA
+════════════════════════════ -->
+<div class="client" id="paloma">
+  <div class="client-head">
+    <div class="client-letter" style="background:rgba(167,139,250,0.12); border:1px solid rgba(167,139,250,0.25); color:var(--pal)">P</div>
+    <div>
+      <div class="client-title">Paloma</div>
+      <div class="client-sub">Decoración · Cortinas · Telas · Ecommerce</div>
+    </div>
+  </div>
+
+  <div class="sec-label">Reporte mensual</div>
+  <div class="card">
+    <div class="steps">
+      <div class="step">
+        <div class="step-n" style="background:var(--pal)">1</div>
+        <div class="step-body">
+          <strong>Completar la pestaña Datos Story</strong> con los datos del administrador de anuncios.
+          <span class="step-ctx">Es la única pestaña que se completa en la planilla Paloma. Acceder al admin de anuncios, filtrar las campañas activas y volcar los datos de stories.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--pal)">2</div>
+        <div class="step-body">
+          <strong>Dejar captura de los mejores contenidos</strong> en Drive.
+          <span class="step-ctx">Las fotos que manda Karen se guardan en Atómica diseño → Paloma → Recursos. Las capturas de los mejores contenidos del mes van en la carpeta del reporte.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--pal)">3</div>
+        <div class="step-body">
+          <strong>Revisar el Looker y preparar el resumen</strong> para mandar a Karen.
+          <span class="step-ctx">El resumen lo arma quien pauta. Incluir los datos más relevantes en el cuerpo del mail, junto al link del Looker.</span>
+        </div>
+      </div>
+    </div>
+    <div class="alert info mt" style="margin-top:16px">
+      <span>ℹ️</span>
+      <span>Después de cada reunión de contenidos, enviar minuta a Karen para validar productos antes de producir. Si se valida, crear tarea en Asana y mandar invite de calendario a todo el equipo.</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Procedimiento de sorteos</div>
+  <div class="card">
+    <div class="steps">
+      <div class="step">
+        <div class="step-n" style="background:var(--pal)">1</div>
+        <div class="step-body">
+          <strong>Karen pasa los ganadores</strong> al equipo.
+          <span class="step-ctx">Karen es quien selecciona y comunica quiénes son las personas ganadoras del sorteo, incluyendo qué premio le corresponde a cada una.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--pal)">2</div>
+        <div class="step-body">
+          <strong>Publicar una historia</strong> con fondo rojo, imagen del sorteo y texto de actualización.
+          <span class="step-ctx">Etiquetar a las 3 ganadoras indicando el premio que le toca a cada una. El texto de referencia es: "Tres de los premios no fueron retirados dentro del plazo indicado. Por este motivo, volvimos a sortearlos. ¡Felicidades a los nuevos ganadores!"</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--pal)">3</div>
+        <div class="step-body">
+          <strong>Escribir a cada ganadora por privado</strong> para solicitar sus datos.
+          <span class="step-ctx">Pedir nombre completo y número de documento. Indicar que tienen plazo hasta el 31 del mes para pasar por el local de Paloma en 18 de Julio 1573.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--pal)">4</div>
+        <div class="step-body">
+          <strong>Completar la planilla</strong> a medida que cada ganadora responde con sus datos.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Plan de medios</div>
+  <div class="card">
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Distribución</div>
+        <div class="metric-val" style="color:var(--pal)">60/40</div>
+        <div class="metric-sub">60% IG · 40% FB (obj. 2026)</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">CTA fijo</div>
+        <div class="metric-val" style="color:var(--pal)">WP</div>
+        <div class="metric-sub">Link a WhatsApp en todas las piezas</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Formato clave</div>
+        <div class="metric-val" style="color:var(--pal)">Reels</div>
+        <div class="metric-sub">Juani en cámara · Noel en stories</div>
+      </div>
+    </div>
+    <div class="recos">
+      <div class="reco">
+        <span class="reco-icon">📱</span>
+        <div class="reco-text"><strong>Todas las publicaciones deben incluir link a WhatsApp.</strong> Regla fija. Verificar que el botón esté correctamente configurado antes de programar cualquier pieza.</div>
+      </div>
+      <div class="reco">
+        <span class="reco-icon">🎬</span>
+        <div class="reco-text"><strong>Priorizar producción de video.</strong> Karen tiene una vendedora disponible para salir en cámara. El video mejora el alcance orgánico y apoya la campaña de WhatsApp. Coordinar sesiones con anticipación.</div>
+      </div>
+      <div class="reco">
+        <span class="reco-icon">📅</span>
+        <div class="reco-text"><strong>Anticipar fechas comerciales.</strong> Avisar a Karen con tiempo para Día de la Madre, Padre, Black Friday, CiberLunes y otras fechas clave para producir materiales específicos.</div>
+      </div>
+      <div class="reco">
+        <span class="reco-icon">📊</span>
+        <div class="reco-text"><strong>Implementar medición de compras en ecommerce.</strong> Hoy no hay seguimiento de ventas desde digital. Configurar píxel y conversiones para optimizar en base a ventas reales.</div>
+      </div>
+      <div class="reco">
+        <span class="reco-icon">📧</span>
+        <div class="reco-text"><strong>EMM: activar para promociones puntuales.</strong> La base existe. Planificar el envío de agosto con tiempo suficiente para producir el diseño.</div>
+      </div>
+    </div>
+    <div class="channels">
+      <span class="ch">Meta Ads IG + FB</span>
+      <span class="ch">WhatsApp</span>
+      <span class="ch">EMM</span>
+      <span class="ch">Reels orgánico</span>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ════════════════════════════
+     WERBA
+════════════════════════════ -->
+<div class="client" id="werba">
+  <div class="client-head">
+    <div class="client-letter" style="background:rgba(56,189,248,0.10); border:1px solid rgba(56,189,248,0.22); color:var(--wer)">W</div>
+    <div>
+      <div class="client-title">Werba</div>
+      <div class="client-sub">Email marketing · Leads · Mailchimp</div>
+    </div>
+  </div>
+
+  <div class="sec-label">Reporte mensual</div>
+  <div class="card">
+    <div class="steps">
+      <div class="step">
+        <div class="step-n" style="background:var(--wer)">1</div>
+        <div class="step-body">
+          <strong>Completar la pestaña Gráfico de inversión</strong> con los datos del mes.
+          <span class="step-ctx">Refleja el gasto total de la cuenta y cómo se distribuyó durante el mes.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--wer)">2</div>
+        <div class="step-body">
+          <strong>Completar la pestaña Mailing</strong> con el desempeño de los envíos.
+          <span class="step-ctx">Incluye tasas de apertura, clics y otros indicadores de los envíos de Mailchimp realizados durante el mes.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n" style="background:var(--wer)">3</div>
+        <div class="step-body">
+          <strong>Revisar el Looker y preparar el resumen</strong> para mandar al cliente.
+          <span class="step-ctx">Armar el resumen con los puntos más destacados en el cuerpo del mail, con el link al Looker.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Proceso mailing — Mailchimp</div>
+  <div class="two">
+    <div class="card">
+      <div class="col-h">Envío nuevo</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n" style="background:var(--wer); font-size:11px">1</div>
+          <div class="step-body">Ingresar a Mailchimp y replicar el último envío normal.
+            <span class="step-ctx">Usar "Replicar" para conservar la estructura. Nunca crear desde cero.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n" style="background:var(--wer); font-size:11px">2</div>
+          <div class="step-body">Editar tema y fecha. <strong>No tocar los destinatarios.</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-n" style="background:var(--wer); font-size:11px">3</div>
+          <div class="step-body">Agregar el asunto.
+            <span class="step-ctx">Lo define la ejecutiva, no el área de contenidos.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n" style="background:var(--wer); font-size:11px">4</div>
+          <div class="step-body">Editar diseño: cargar imágenes y revisar todos los links.</div>
+        </div>
+        <div class="step">
+          <div class="step-n" style="background:var(--wer); font-size:11px">5</div>
+          <div class="step-body">Elegir fecha y hora → enviar.
+            <span class="step-ctx">No es necesario hacer un test previo.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="col-h">Reenvío (resend)</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n" style="background:var(--wer); font-size:11px">1</div>
+          <div class="step-body">Ir a la última campaña → Replicar → renombrar como "resend".</div>
+        </div>
+        <div class="step">
+          <div class="step-n" style="background:var(--wer); font-size:11px">2</div>
+          <div class="step-body">Cambiar destinatario:
+            <span class="step-ctx">Segmento → Interacción por correo → Se envió → último envío. Agregar condición: Y → No se abrió → último EMM.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n" style="background:var(--wer); font-size:11px">3</div>
+          <div class="step-body">Revisar segmento → Usar segmento → Guardar → Enviar.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Plan de medios</div>
+  <div class="card">
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Canal principal</div>
+        <div class="metric-val" style="color:var(--wer)">EMM</div>
+        <div class="metric-sub">Email marketing vía Mailchimp</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Métrica clave</div>
+        <div class="metric-val" style="color:var(--wer)">Leads</div>
+        <div class="metric-sub">Volumen y calidad de leads</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">A monitorear</div>
+        <div class="metric-val" style="color:var(--wer)">Open%</div>
+        <div class="metric-sub">Tasa de apertura por envío</div>
+      </div>
+    </div>
+    <div class="recos">
+      <div class="reco">
+        <span class="reco-icon">📬</span>
+        <div class="reco-text"><strong>Monitorear la tasa de apertura de cada envío.</strong> Si baja entre meses, revisar el asunto y el horario de envío antes de hacer cambios en la lista.</div>
+      </div>
+      <div class="reco">
+        <span class="reco-icon">🔁</span>
+        <div class="reco-text"><strong>Hacer siempre el resend a quienes no abrieron.</strong> Amplía el alcance efectivo sin costo adicional. Es un paso estándar, no opcional.</div>
+      </div>
+      <div class="reco">
+        <span class="reco-icon">🚫</span>
+        <div class="reco-text"><strong>No modificar la lista de destinatarios por cuenta propia.</strong> Cualquier cambio en la base debe estar aprobado. Al replicar un envío normal, no tocar el segmento.</div>
+      </div>
+    </div>
+    <div class="channels">
+      <span class="ch">Mailchimp EMM</span>
+      <span class="ch">Resend</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<script>
+const links = document.querySelectorAll('.nav-a');
+const clients = document.querySelectorAll('.client');
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { threshold: 0.25, rootMargin: '-60px 0px 0px 0px' });
+
+clients.forEach(c => io.observe(c));
+
+links.forEach(l => {
+  l.addEventListener('click', e => {
+    const href = l.getAttribute('href');
+    if (href?.startsWith('#')) {
+      e.preventDefault();
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
